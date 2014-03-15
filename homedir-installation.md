@@ -13,3 +13,7 @@ python
 npm (nodejs)
 
     http://stackoverflow.com/a/13021677
+
+Ruby
+
+    gem install --user-install ${PROGRAM}
