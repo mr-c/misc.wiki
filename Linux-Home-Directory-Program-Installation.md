@@ -1,3 +1,11 @@
+All of these requires ${HOME}/bin to be listed on your PATH
+
+```
+mkdir -p ${HOME}/bin
+echo 'export PATH=${PATH}:${HOME}/bin' >> ${HOME}/.bashrc
+source ${HOME}/.bashrc
+```
+
 # Autotools
 
     ./configure --prefix=${HOME}
