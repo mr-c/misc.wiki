@@ -23,3 +23,4 @@ Tips
 ----
 
 Consult https://codesearch.debian.net for how other have solved similar problems
+Add tags http://debtags.debian.net/
