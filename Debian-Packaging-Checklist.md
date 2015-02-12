@@ -19,6 +19,7 @@ Checklist
 - [ ] cme fix dpkg-control
 - [ ] recent date in Changelog?
 - [ ] is debian/upstream/metadata filled out? https://wiki.debian.org/UpstreamMetadata#Fields
+- [ ] If files are excluded is the upstream repacked? https://wiki.debian.org/UscanEnhancements
 ```
 
 Tips
