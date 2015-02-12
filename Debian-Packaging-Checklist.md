@@ -11,9 +11,13 @@ git import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
 svn export svn://anonscm.debian.org/svn/debian-med/trunk/package_template debian
 ```
 
+Checklist
+---------
+
+```
 - [ ] cme fix dpkg-control
 - [ ] recent date in Changelog?
-
+```
 
 Tips
 ----
