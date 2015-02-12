@@ -10,3 +10,12 @@ git init
 git import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
 svn export svn://anonscm.debian.org/svn/debian-med/trunk/package_template debian
 ```
+
+- [ ] cme fix dpkg-control
+- [ ] recent date in Changelog?
+
+
+Tips
+----
+
+Consult https://codesearch.debian.net for how other have solved similar problems
