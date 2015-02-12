@@ -18,6 +18,7 @@ Checklist
 ```
 - [ ] cme fix dpkg-control
 - [ ] recent date in Changelog?
+- [ ] is debian/upstream/metadata filled out? https://wiki.debian.org/UpstreamMetadata#Fields
 ```
 
 Tips
