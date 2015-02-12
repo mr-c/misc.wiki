@@ -1,6 +1,7 @@
 Initial Debianization
 ---------------------
 
+```
 mkdir -p ~/debian/upstream ~/debian/packagename
 cd ~/debian/upstream
 wget $upstream_archive
@@ -8,4 +9,4 @@ cd ~/debian/packagename
 git init
 git import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
 svn export svn://anonscm.debian.org/svn/debian-med/trunk/package_template debian
-
+```
