@@ -30,15 +30,16 @@ Autopkgtest
 mkdir -p debian/tests
 echo "Tests: run-tests
 Depends: @
-Restrictions: allow-stderr" > control
+Restrictions: allow-stderr" > debian/tests/control
+
 echo '#!/bin/sh -e
 
-pkg=khmer
+pkg=packagename
 if [ "$ADTTMP" = "" ] ; then
   ADTTMP=`mktemp -d /tmp/${pkg}-test.XXXXXX`
 fi
 cd $ADTTMP
-# do something' > run-tests
+# do something' > debian/tests/run-tests
 ```
 Checklist
 ---------
