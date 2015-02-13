@@ -11,6 +11,11 @@ git import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
 svn export svn://anonscm.debian.org/svn/debian-med/trunk/package_template debian
 # copy other files from /usr/share/debhelper/dh_make/debian/ as needed (postinstall, etc)
 ```
+```
+reportbug wnpp
+[...]
+Owner: Debian Med team <debian-med@lists.debian.org>
+```
 
 Checklist
 ---------
