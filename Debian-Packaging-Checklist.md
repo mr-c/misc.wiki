@@ -14,6 +14,7 @@ ssh git.debian.org
 cd /git/debian-med
 ./setup-repository packagename 'Packaging for packagename'
 logout
+git remote add origin git+ssh://git.debian.org/git/debian-med/packagename.git
 git push --all --set-upstream
 git push --tags
 ```
