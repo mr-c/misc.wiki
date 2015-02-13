@@ -24,6 +24,22 @@ reportbug wnpp
 Owner: Debian Med team <debian-med@lists.debian.org>
 ```
 
+Autopkgtest
+-----------
+```
+mkdir -p debian/tests
+echo "Tests: run-tests
+Depends: @
+Restrictions: allow-stderr" > control
+echo '#!/bin/sh -e
+
+pkg=khmer
+if [ "$ADTTMP" = "" ] ; then
+  ADTTMP=`mktemp -d /tmp/${pkg}-test.XXXXXX`
+fi
+cd $ADTTMP
+# do something' > run-tests
+```
 Checklist
 ---------
 
