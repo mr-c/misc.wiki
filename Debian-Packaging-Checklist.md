@@ -10,6 +10,12 @@ git init
 git import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
 svn export svn://anonscm.debian.org/svn/debian-med/trunk/package_template debian
 # copy other files from /usr/share/debhelper/dh_make/debian/ as needed (postinstall, etc)
+ssh git.debian.org
+cd /git/debian-med
+./setup-repository packagename 'Packaging for packagename'
+quit
+git push --all --set-upstream
+git push --tags
 ```
 ```
 reportbug wnpp
