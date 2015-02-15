@@ -1,3 +1,10 @@
+Install Development Packages
+----------------------------
+```
+sudo apt-get install devscripts cdbs
+```
+
+
 Initial Debianization
 ---------------------
 
@@ -24,6 +31,9 @@ reportbug wnpp
 Owner: Debian Med team <debian-med@lists.debian.org>
 ```
 
+```
+licensecheck --copyright -r `find -type f` | /usr/lib/cdbs/licensecheck2dep5 | less
+```
 Autopkgtest
 -----------
 ```
