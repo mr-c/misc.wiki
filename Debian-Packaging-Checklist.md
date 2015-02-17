@@ -56,10 +56,11 @@ Checklist
 
 ```
 - [ ] cme fix dpkg-control
-- [ ] recent date in Changelog?
-- [ ] is debian/upstream/metadata filled out? https://wiki.debian.org/UpstreamMetadata#Fields
-- [ ] is debian/upstream/metadata valid YAML? `perl -MYAML::XS -e '$/="";  Load(<STDIN>)' < metadata`
-- [ ] If files are excluded is the upstream repacked? https://wiki.debian.org/UscanEnhancements
+- [ ] recent date in Changelog
+- [ ] intent to package bug number
+- [ ] debian/upstream/metadata filled out https://wiki.debian.org/UpstreamMetadata#Fields
+- [ ] debian/upstream/metadata valid YAML? `perl -MYAML::XS -e '$/="";  Load(<STDIN>)' < metadata`
+- [ ] Archive repacked if there are 'Excluded-Files' in debian/copyright https://wiki.debian.org/UscanEnhancements
 ```
 
 Tips
