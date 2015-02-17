@@ -54,14 +54,13 @@ cd $ADTTMP
 Checklist
 ---------
 
-```
 - [ ] cme fix dpkg-control
+- [ ] VCS fields in `debian/control`
 - [ ] recent date in Changelog
 - [ ] intent to package bug number
 - [ ] debian/upstream/metadata filled out https://wiki.debian.org/UpstreamMetadata#Fields
 - [ ] debian/upstream/metadata valid YAML? `perl -MYAML::XS -e '$/="";  Load(<STDIN>)' < metadata`
 - [ ] Archive repacked if there are 'Excluded-Files' in debian/copyright https://wiki.debian.org/UscanEnhancements
-```
 
 Tips
 ----
