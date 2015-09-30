@@ -1,7 +1,7 @@
 Install Development Packages
 ----------------------------
 ```
-sudo apt-get install devscripts cdbs
+sudo apt-get install devscripts build-essential
 ```
 
 
@@ -54,13 +54,16 @@ cd $ADTTMP
 Checklist
 ---------
 
-- [ ] cme fix dpkg-control
+- [ ] cme fix dpkg
 - [ ] VCS fields in `debian/control`
 - [ ] recent date in Changelog
-- [ ] intent to package bug number
-- [ ] debian/upstream/metadata filled out https://wiki.debian.org/UpstreamMetadata#Fields
+- [ ] intent to package bug number in Changelog
+- [ ] debian/upstream/metadata removed or filled out https://wiki.debian.org/UpstreamMetadata#Fields
 - [ ] debian/upstream/metadata valid YAML? `perl -MYAML::XS -e '$/="";  Load(<STDIN>)' < metadata`
 - [ ] Archive repacked if there are 'Excluded-Files' in debian/copyright https://wiki.debian.org/UscanEnhancements
+- [ ] if repacking, append upstream version with `+dfsg1` (non-free files removed) or `+ds1` (just cruft)
+- [ ] builds in a clean 'sid' environment; example: `cowbuilder-sid build ../${package}_${version}.dsc`
+- [ ] try build in a `stable` environment (like the Debian 8 "jessie" release); if deps are available by the package FTBFS then amend the builddeps to require minimum working version.
 
 Tips
 ----
