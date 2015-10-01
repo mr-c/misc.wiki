@@ -32,6 +32,10 @@ Owner: Debian Med team <debian-med@lists.debian.org>
 ```
 
 ```
+mk-build-deps --install --root=sudo
+```
+
+```
 licensecheck --copyright -r `find -type f` | /usr/lib/cdbs/licensecheck2dep5 | less
 ```
 Autopkgtest
