@@ -1,7 +1,8 @@
 Install Development Packages
 ----------------------------
 ```
-sudo apt-get install devscripts build-essential
+sudo apt-get install devscripts build-essential cdbs
+# cdbs is for licensecheck2dep5
 ```
 
 
