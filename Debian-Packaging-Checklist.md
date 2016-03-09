@@ -72,6 +72,7 @@ Checklist
 - [ ] builds in a clean 'sid' environment; example: `cowbuilder-sid build ../${package}_${version}.dsc`
 - [ ] try build in a `stable` environment (like the Debian 8 "jessie" release); if deps are available by the package FTBFS then amend the builddeps to require minimum working version.
 - [ ] Are both arch-independent and arch-dependent packages built? Then test with `dpkg-buildpackage -B` and `dpkg-buildpackage -A`
+- [ ] Changing the structure of the package? Make sure it doesn't break upgrades with piuparts
 
 Tips
 ----
