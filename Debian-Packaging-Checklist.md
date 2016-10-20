@@ -29,7 +29,7 @@ git push --all --set-upstream
 git push --tags
 ```
 ```
-reportbug wnpp
+reportbug wnpp --no-query-bts
 [...]
 Owner: Debian Med team <debian-med@lists.debian.org>
 ```
