@@ -25,6 +25,9 @@ source ${HOME}/.bashrc
 ## Ruby
 
     gem install --user-install ${PROGRAM}
+or
+
+    bundle install --path ${HOME}/.gem 
 
 ## R
 
