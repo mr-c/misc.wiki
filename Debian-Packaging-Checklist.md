@@ -74,6 +74,8 @@ Checklist
 - [ ] Are both arch-independent and arch-dependent packages built? Then test with `dpkg-buildpackage -B` & `dpkg-buildpackage -A` or `gbp buildpackage --git-pbuilder -B` & `gbp buildpackage --git-pbuilder -A`
 - [ ] Changing the structure of the package? Make sure it doesn't break upgrades with piuparts
 - [ ] Remind sponsor to give me upload privileges: `dcut dm --uid 724D609337113C710550D7473C26763F6C67E6E2 --allow ${srcpackage}` 
+
+
 Tips
 ----
 
