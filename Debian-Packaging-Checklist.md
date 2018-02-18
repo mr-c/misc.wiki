@@ -20,11 +20,9 @@ git archive --format=tar --remote=git@salsa.debian.org:med-team/community/packag
 rm debian/changelog
 dch --create --package ${packagename} --newversion ${upstream_version}-1
 # copy other files from /usr/share/debhelper/dh_make/debian/ as needed (postinstall, etc)
-ssh git.debian.org
-cd /git/debian-med
-./setup-repository packagename 'Packaging for packagename'
-logout
-git remote add origin git+ssh://git.debian.org/git/debian-med/packagename.git
+# Go to https://salsa.debian.org/projects/new?namespace_id=2799 and make a rew repository
+# with a description like 'Packaging for packagename'
+git remote add origin git@salsa.debian.org:med-team/packagename.git
 git push --all --set-upstream
 git push --tags
 ```
