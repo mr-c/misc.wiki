@@ -58,7 +58,8 @@ cd $ADTTMP
 ```
 Setup at https://ci.debian.net/doc/file.MAINTAINERS.html; Test via
 ```
-autopkgtest --user debci --output-dir /tmp/output-dir \
+rm -Rf /tmp/output-dir
+autopkgtest --shell-fail --user debci --output-dir /tmp/output-dir \
   /path/to/PACKAGE_x.y-z_amd64.changes \
   -- lxc --sudo autopkgtest-sid-amd64
 ```
