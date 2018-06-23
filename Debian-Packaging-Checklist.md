@@ -15,7 +15,7 @@ cd ~/debian/upstream
 wget $upstream_archive
 cd ~/debian/packagename
 git init
-git import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
+gbp import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
 git archive --format=tar --remote=git@salsa.debian.org:med-team/community/package_template.git master| tar -xf -
 rm debian/changelog
 dch --create --package ${packagename} --newversion ${upstream_version}-1
