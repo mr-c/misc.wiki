@@ -87,3 +87,37 @@ Tips
 
 - Consult https://codesearch.debian.net for how other have solved similar problems
 - Add tags http://debtags.debian.net/
+
+Removing architectures
+----------------------
+
+```
+$ reportbug
+Please enter the name of the package in which you have found a problem, or type 'other' to report a more general problem. If you don't know what package the bug is in, please contact debian-user@lists.debian.org
+for assistance.
+> other
+[…]
+12 ftp.debian.org           Problems with the FTP site and Package removal requests
+[…]
+Enter a package: 12
+Are you sure you want to file a bug on ftp.debian.org? [y|N|q|?]? y
+[…]                                      
+ 1 ANAIS     Package removal - Architecture Not Allowed In Source.
+ 2 ICE       Package removal - Internal Compiler Error.
+ 3 NBS       Package removal - Not Built [by] Source.
+ 4 NPOASR    Package removal - Never Part Of A Stable Release.
+ 5 NVIU      Package removal - Newer Version In Unstable.
+ 6 ROM       Package removal - Request Of Maintainer.
+ 7 ROP       Package removal - Request of Porter.
+ 8 RoQA      Package removal - Requested by the QA team.
+ 9 other     Not a package removal request, report other problems.
+10 override  Change override request.
+
+Choose the request type: 1
+Please enter the reason for removal: i386 no longer supported upstream
+Is this removal request for specific architectures? [y|N|?]? y
+Please enter the arch list separated by a space: i386 hurd-i386 kfreebsd-i386
+Submit this report on ftp.debian.org (e to edit) [Y|n|a|c|e|i|l|m|p|q|d|t|s|?]? s
+Please add the email address. Just press ENTER if you don't want anymore.
+> Debian Med team <debian-med@lists.debian.org>
+```
