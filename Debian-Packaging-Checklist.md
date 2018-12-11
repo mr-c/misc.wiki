@@ -10,12 +10,12 @@ Initial Debianization
 ---------------------
 
 ```
-mkdir -p ~/debian/upstream ~/debian/packagename
-cd ~/debian/upstream
-wget $upstream_archive
+mkdir ~/debian/packagename
 cd ~/debian/packagename
 git init
 gbp import-orig --pristine-tar ~/debian/upstream/package_version.orig.tar.gz
+# -- or --
+gbp import-orig --pristine-tar https://path/to/package.tar.gz 
 git archive --format=tar --remote=git@salsa.debian.org:med-team/community/package_template.git master| tar -xf -
 rm debian/changelog
 dch --create --package ${packagename} --newversion ${upstream_version}-1
