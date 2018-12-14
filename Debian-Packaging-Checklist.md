@@ -7,7 +7,7 @@ wget https://salsa.debian.org/med-team/community/helper-scripts/raw/master/injec
 mv inject-into-salsa-git ~/bin
 chmod a+x ~/bin/inject-into-salsa-git
 ```
-
+Read https://salsa.debian.org/mehdi/salsa-scripts/blob/master/README.md to setup your `~/.ssh/salsarc`
 
 Initial Debianization
 ---------------------
