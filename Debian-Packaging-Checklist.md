@@ -3,6 +3,9 @@ Install Development Packages
 ```
 sudo apt-get install devscripts build-essential cdbs
 # cdbs is for licensecheck2dep5
+wget https://salsa.debian.org/med-team/community/helper-scripts/raw/master/inject-into-salsa-git
+mv inject-into-salsa-git ~/bin
+chmod a+x ~/bin/inject-into-salsa-git
 ```
 
 
