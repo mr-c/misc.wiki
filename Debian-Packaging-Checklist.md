@@ -50,10 +50,10 @@ Restrictions: allow-stderr" > debian/tests/control
 echo '#!/bin/sh -e
 
 pkg=packagename
-if [ "$ADTTMP" = "" ] ; then
-  ADTTMP=`mktemp -d /tmp/${pkg}-test.XXXXXX`
+if [ "$AUTOPKGTEST_TMP" = "" ] ; then
+  AUTOPKGTEST_TMP=`mktemp -d /tmp/${pkg}-test.XXXXXX`
 fi
-cd $ADTTMP
+cd $AUTOPKGTEST_TMP || exit 1
 # do something' > debian/tests/run-tests
 ```
 Setup at https://ci.debian.net/doc/file.MAINTAINERS.html; Test via
