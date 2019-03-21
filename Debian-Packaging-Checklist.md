@@ -1,7 +1,7 @@
 Install Development Packages
 ----------------------------
 ```
-sudo apt-get install devscripts build-essential cdbs
+sudo apt-get install devscripts build-essential cdbs dh-r
 # cdbs is for licensecheck2dep5
 wget https://salsa.debian.org/med-team/community/helper-scripts/raw/master/inject-into-salsa-git
 mv inject-into-salsa-git ~/bin
@@ -9,8 +9,26 @@ chmod a+x ~/bin/inject-into-salsa-git
 ```
 Read https://salsa.debian.org/mehdi/salsa-scripts/blob/master/README.md to setup your `~/.ssh/salsarc`
 
-Initial Debianization
----------------------
+R Debianization
+---------------
+```
+$ # from dh-r
+$ prepare_missing_cran_package $packagename
+$ # cd to each created package directory and use the below command
+$ git buildpackage
+$ # make changes as needed (`debian/copyright`) and then:
+$ inject-into-salsa-git
+$ # itp_from_debian_dir is from dh-r >= 20180514
+$ itp_from_debian_dir "This package is a precondition for $packagename"
+$ # or
+$ itp_from_debian_dir "This package is needed to run the test suite of $packagename"
+$ # or
+$ itp_from_debian_dir "This package will be team maintained by Debian-Med"
+
+```
+
+non-R Initial Debianization
+---------------------------
 
 ```
 mkdir ~/debian/packagename
