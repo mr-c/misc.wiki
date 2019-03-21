@@ -4,26 +4,27 @@ Install Development Packages
 sudo apt-get install devscripts build-essential cdbs dh-r
 # cdbs is for licensecheck2dep5
 wget https://salsa.debian.org/med-team/community/helper-scripts/raw/master/inject-into-salsa-git
-mv inject-into-salsa-git ~/bin
-chmod a+x ~/bin/inject-into-salsa-git
+wget https://salsa.debian.org/r-pkg-team/dh-r/raw/master/scripts/itp_from_debian_dir
+mv inject-into-salsa-git itp_from_debian_dir ~/bin
+chmod a+x ~/bin/inject-into-salsa-git ~/bin/itp_from_debian_dir
 ```
 Read https://salsa.debian.org/mehdi/salsa-scripts/blob/master/README.md to setup your `~/.ssh/salsarc`
 
 R Debianization
 ---------------
 ```
-$ # from dh-r
-$ prepare_missing_cran_package $packagename
-$ # cd to each created package directory and use the below command
-$ git buildpackage
-$ # make changes as needed (`debian/copyright`) and then:
-$ inject-into-salsa-git
-$ # using itp_from_debian_dir is from dh-r >= 20190122
-$ itp_from_debian_dir "This package is a precondition for $packagename"
-$ # or
-$ itp_from_debian_dir "This package is needed to run the test suite of $packagename"
-$ # or
-$ itp_from_debian_dir "This package will be team maintained by Debian-Med"
+# from dh-r
+prepare_missing_cran_package $packagename
+# cd to each created package directory and use the below command
+git buildpackage
+# make changes as needed (`debian/copyright`) and then:
+inject-into-salsa-git
+# using itp_from_debian_dir this way is from dh-r >= 20190122
+itp_from_debian_dir "This package is a precondition for $packagename"
+# or
+itp_from_debian_dir "This package is needed to run the test suite of $packagename"
+# or
+itp_from_debian_dir "This package will be team maintained by Debian-Med"
 
 ```
 
@@ -43,11 +44,7 @@ dch --create --package ${packagename} --newversion ${upstream_version}-1
 # copy other files from /usr/share/debhelper/dh_make/debian/ as needed (postinstall, etc)
 
 inject-into-salsa-git
-```
-```
-reportbug wnpp --no-query-bts
-[...]
-Owner: Debian Med team <debian-med@lists.debian.org>
+itp_from_debian_dir
 ```
 
 ```
