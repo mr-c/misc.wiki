@@ -143,4 +143,5 @@ Setting up cowbuilder for ppc64
 ```
 sudo apt install debian-ports-archive-keyring
 cowbuilder-dist sid ppc64 create --mirror=http://deb.debian.org/debian-ports --debootstrapopts --keyring=/usr/share/keyrings/debian-ports-archive-keyring.gpg 
+MIRRORSITE=http://deb.debian.org/debian-ports cowbuilder-dist sid ppc64 build ../path_to.dsc
 ```
