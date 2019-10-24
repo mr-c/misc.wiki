@@ -136,3 +136,11 @@ Submit this report on ftp.debian.org (e to edit) [Y|n|a|c|e|i|l|m|p|q|d|t|s|?]? 
 Please add the email address. Just press ENTER if you don't want anymore.
 > Debian Med team <debian-med@lists.debian.org>
 ```
+
+---
+
+Setting up cowbuilder for ppc64
+```
+sudo apt install debian-ports-archive-keyring
+cowbuilder-dist sid ppc64 create --mirror=http://deb.debian.org/debian-ports --debootstrapopts --keyring=/usr/share/keyrings/debian-ports-archive-keyring.gpg 
+```
