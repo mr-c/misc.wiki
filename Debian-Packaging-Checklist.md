@@ -145,3 +145,13 @@ sudo apt install debian-ports-archive-keyring
 cowbuilder-dist sid ppc64 create --mirror=http://deb.debian.org/debian-ports --debootstrapopts --keyring=/usr/share/keyrings/debian-ports-archive-keyring.gpg 
 MIRRORSITE=http://deb.debian.org/debian-ports cowbuilder-dist sid ppc64 build ../path_to.dsc
 ```
+
+arch feelings
+-------------
+arm64: RaspberryPI4, good for teaching, 64 bit, NEON SIMD, almost a must
+armel: [likely to be dropped for buster](https://release.debian.org/bullseye/arch_qualify.html) so don't worry about it
+armhf: [might be dropped for buster](https://release.debian.org/bullseye/arch_qualify.html) so don't worry about it
+i386: meh, but do try
+mips{64,}el: meh, not a priority for scientific/research software
+ppc64el/s390x: not a personal interest
+riscv64: open hardware FTW, so lets try hard here!
