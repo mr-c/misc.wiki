@@ -139,11 +139,13 @@ Please add the email address. Just press ENTER if you don't want anymore.
 
 ---
 
-Setting up cowbuilder for ppc64
+Setting up cowbuilder for riscv5
+--------------------------------
+
 ```
-sudo apt install debian-ports-archive-keyring
-cowbuilder-dist sid ppc64 create --mirror=http://deb.debian.org/debian-ports --debootstrapopts --keyring=/usr/share/keyrings/debian-ports-archive-keyring.gpg 
-MIRRORSITE=http://deb.debian.org/debian-ports cowbuilder-dist sid ppc64 build ../path_to.dsc
+sudo apt install debian-ports-archive-keyring ubuntu-dev-tools
+cowbuilder-dist sid riscv5 create --mirror=http://deb.debian.org/debian-ports --debootstrapopts --keyring=/usr/share/keyrings/debian-ports-archive-keyring.gpg 
+MIRRORSITE=http://deb.debian.org/debian-ports cowbuilder-dist sid riscv5 build ../path_to.dsc
 ```
 
 arch feelings
