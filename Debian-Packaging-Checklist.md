@@ -43,6 +43,9 @@ rm debian/changelog
 dch --create --package ${packagename} --newversion ${upstream_version}-1
 # copy other files from /usr/share/debhelper/dh_make/debian/ as needed (postinstall, etc)
 
+# build with `Rules-Requires-Root: no` and without, compare using diffoscope.
+# No difference? Then keep `Rules-Requires-Root: no`
+
 inject-into-salsa-git
 itp_from_debian_dir
 ```
