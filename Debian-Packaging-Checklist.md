@@ -153,7 +153,7 @@ MIRRORSITE=http://deb.debian.org/debian-ports cowbuilder-dist sid riscv64 build 
 
 arch feelings
 -------------
-- arm64: RaspberryPI4, good for teaching, 64 bit, NEON SIMD, almost a must
+- arm64: RaspberryPI4, good for teaching, 64 bit, NEON SIMD, almost a must. Powerful ARM64 servers are available on Amazon AWS at a good price. There are ARM64 HPC facilities, and more coming. Apple is rumoured to be releasing an ARM64 macbook soon.
 - armel: [likely to be dropped for buster](https://release.debian.org/bullseye/arch_qualify.html) so don't worry about it
 - armhf: [might be dropped for buster](https://release.debian.org/bullseye/arch_qualify.html) so don't worry about it
 - i386: meh, but do try
