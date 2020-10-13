@@ -1,7 +1,7 @@
 Install Development Packages
 ----------------------------
 ```
-sudo apt-get install devscripts build-essential cdbs dh-r
+sudo apt-get install devscripts build-essential cdbs dh-r routine-update
 # cdbs is for licensecheck2dep5
 wget https://salsa.debian.org/med-team/community/helper-scripts/raw/master/inject-into-salsa-git
 wget https://salsa.debian.org/r-pkg-team/dh-r/raw/master/scripts/itp_from_debian_dir
@@ -48,6 +48,7 @@ dch --create --package ${packagename} --newversion ${upstream_version}-1
 
 inject-into-salsa-git
 itp_from_debian_dir
+routine-update --no-build -f
 ```
 
 ```
