@@ -16,7 +16,7 @@ R Debianization
 # from dh-r
 prepare_missing_cran_package $packagename
 # cd to each created package directory and use the below command
-git buildpackage
+gbp buildpackage
 # make changes as needed (`debian/copyright`) and then:
 inject-into-salsa-git
 # using itp_from_debian_dir this way is from dh-r >= 20190122
