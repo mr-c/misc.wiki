@@ -1,5 +1,6 @@
 ```
 #if defined(__SSE2__)  // AMD and Intel
+  #include <emmintrin.h>
   _mm_pause();
 #elif defined(__i386__) || defined(__x86_64__)
   asm volatile("pause");
