@@ -152,6 +152,15 @@ cowbuilder-dist sid riscv64 create --mirror=http://deb.debian.org/debian-ports -
 MIRRORSITE=http://deb.debian.org/debian-ports cowbuilder-dist sid riscv64 build ../path_to.dsc
 ```
 
+arch troubleshooting
+--------------------
+- Okay on 32-bit but not i386? Try adding this to `debian/rules`:
+```
+ifneq (,$(filter $(DEB_HOST_ARCH), i386))
+export DEB_CXXFLAGS_MAINT_APPEND += -ffloat-store
+endif
+```
+
 arch feelings
 -------------
 - arm64: RaspberryPI4, good for teaching, 64 bit, NEON SIMD, almost a must. Powerful ARM64 servers are available on Amazon AWS at a good price. There are ARM64 HPC facilities, and more coming. Apple is rumoured to be releasing an ARM64 macbook soon.
