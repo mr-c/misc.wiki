@@ -56,7 +56,7 @@ mk-build-deps --install --root=sudo
 ```
 
 ```
-licensecheck --copyright -r `find -type f` | /usr/lib/cdbs/licensecheck2dep5 | less
+licensecheck --copyright -r `find -type f` | /usr/lib/cdbs/licensecheck2dep5 | /usr/bin/less
 ```
 Autopkgtest
 -----------
