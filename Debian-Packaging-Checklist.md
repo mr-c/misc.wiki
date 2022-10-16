@@ -99,7 +99,7 @@ Checklist
 - [ ] Are both arch-independent and arch-dependent packages built? Then test with `dpkg-buildpackage -B` & `dpkg-buildpackage -A` or `gbp buildpackage --git-pbuilder -B` & `gbp buildpackage --git-pbuilder -A` or `cowbuilder-dist sid build ../package.dsc --binary-indep` & `cowbuilder-dist sid build ../package.dsc --binary-arch`
 - [ ] Changing the structure of the package? Make sure it doesn't break upgrades with piuparts
 - [ ] (if not a Debian Developer) Remind sponsor to give me upload privileges: `dcut dm --uid 724D609337113C710550D7473C26763F6C67E6E2 --allow ${srcpackage}` 
-
+- [ ] test the build profiles `cowbuild-dist build ../package.dsc --profiles nocheck` (also `nodoc`)
 
 Tips
 ----
