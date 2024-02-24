@@ -143,15 +143,6 @@ Please add the email address. Just press ENTER if you don't want anymore.
 
 ---
 
-Setting up cowbuilder for riscv64
----------------------------------
-
-```
-sudo apt install debian-ports-archive-keyring ubuntu-dev-tools
-cowbuilder-dist sid riscv64 create --mirror=http://deb.debian.org/debian-ports --debootstrapopts --keyring=/usr/share/keyrings/debian-ports-archive-keyring.gpg 
-MIRRORSITE=http://deb.debian.org/debian-ports cowbuilder-dist sid riscv64 build ../path_to.dsc
-```
-
 arch troubleshooting
 --------------------
 - Okay on 32-bit but not i386? Try adding this to `debian/rules`:
@@ -170,3 +161,21 @@ arch feelings
 - mips{64,}el: meh, not a priority for scientific/research software
 - ppc64el/s390x: not a personal interest
 - riscv64: open hardware FTW, so lets try hard here!
+
+Generic Dockerfile for 3rd-parties to debug package building
+------------------------------------------------------------
+
+1. Create a `generic.Dockerfile`:
+``` Dockerfile
+FROM docker.io/debian:sid-slim
+
+COPY . /build
+WORKDIR /build
+
+RUN apt-get update && \
+	apt-get -y build-dep .
+
+RUN dpkg-buildpackage -uc -us -b
+```
+2. Obtain source from salsa.debian.org or `dget ` a `dsc` file into a subdirectory, and change into that directory
+3. `docker build -f ../generic.Dockerfile .`
