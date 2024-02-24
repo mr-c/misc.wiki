@@ -178,4 +178,4 @@ RUN apt-get update && \
 RUN dpkg-buildpackage -uc -us -b
 ```
 2. Obtain source from salsa.debian.org or `dget ` a `dsc` file into a subdirectory, and change into that directory
-3. `docker build -f ../generic.Dockerfile .`
+3. `docker build -f ../generic.Dockerfile .` (Optionally, use `podman build` instead)
