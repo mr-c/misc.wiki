@@ -1,5 +1,7 @@
 Install Development Packages
 ----------------------------
+
+1. https://wiki.debian.org/sbuild#Setup
 ```
 sudo apt-get install devscripts build-essential cdbs dh-r routine-update
 # cdbs is for licensecheck2dep5
@@ -48,7 +50,7 @@ dch --create --package ${packagename} --newversion ${upstream_version}-1
 
 inject-into-salsa-git
 itp_from_debian_dir
-routine-update --no-build -f
+routine-update -u
 ```
 
 ```
@@ -60,27 +62,12 @@ licensecheck --copyright -r `find -type f` | /usr/lib/cdbs/licensecheck2dep5 | /
 ```
 Autopkgtest
 -----------
-```
-mkdir -p debian/tests
-echo "Tests: run-tests
-Depends: @
-Restrictions: allow-stderr" > debian/tests/control
-
-echo '#!/bin/sh -e
-
-pkg=packagename
-if [ "$AUTOPKGTEST_TMP" = "" ] ; then
-  AUTOPKGTEST_TMP=`mktemp -d /tmp/${pkg}-test.XXXXXX`
-fi
-cd $AUTOPKGTEST_TMP || exit 1
-# do something' > debian/tests/run-tests
-```
-Setup at https://ci.debian.net/doc/file.MAINTAINERS.html; Test via
+https://salsa.debian.org/med-team/community/package_template/-/blob/master/debian/tests/run-unit-test?ref_type=heads
+Setup at https://ci.debian.net/doc/file.MAINTAINERS.html; Test via `sbuild` or more directly via 
 ```
 rm -Rf /tmp/output-dir
-autopkgtest --shell-fail --user debci --output-dir /tmp/output-dir \
-  /path/to/PACKAGE_x.y-z_amd64.changes \
-  -- lxc --sudo autopkgtest-sid-amd64
+autopkgtest --shell-fail --output-dir /tmp/output-dir \
+  /path/to/PACKAGE_x.y-z_amd64.changes  -- unshare
 ```
 
 Checklist
@@ -94,12 +81,9 @@ Checklist
 - [ ] debian/upstream/metadata valid YAML? `perl -MYAML::XS -e '$/="";  Load(<STDIN>)' < metadata`
 - [ ] Archive repacked if there are 'Excluded-Files' in debian/copyright https://wiki.debian.org/UscanEnhancements
 - [ ] if repacking, append upstream version with `+dfsg1` (non-free files removed) or `+ds1` (just cruft)
-- [ ] builds in a clean 'sid' environment; example: `cowbuilder-sid build ../${package}_${version}.dsc`
-- [ ] try build in a `stable` environment (like the Debian 8 "jessie" release); if deps are available by the package FTBFS then amend the builddeps to require minimum working version.
+- [ ] builds in a clean 'sid' environment; example: `sbuild`
+- [ ] try build in a `stable` environment; if deps are available by the package FTBFS then amend the builddeps to require minimum working version.
 - [ ] Are both arch-independent and arch-dependent packages built? Then test with `dpkg-buildpackage -B` & `dpkg-buildpackage -A` or `gbp buildpackage --git-pbuilder -B` & `gbp buildpackage --git-pbuilder -A` or `cowbuilder-dist sid build ../package.dsc --binary-indep` & `cowbuilder-dist sid build ../package.dsc --binary-arch`
-- [ ] Changing the structure of the package? Make sure it doesn't break upgrades with piuparts
-- [ ] (if not a Debian Developer) Remind sponsor to give me upload privileges: `dcut dm --uid 724D609337113C710550D7473C26763F6C67E6E2 --allow ${srcpackage}` 
-- [ ] test the build profiles `cowbuild-dist build ../package.dsc --profiles nocheck` (also `nodoc`)
 
 Tips
 ----
