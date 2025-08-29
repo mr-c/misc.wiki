@@ -83,7 +83,9 @@ Checklist
 - [ ] if repacking, append upstream version with `+dfsg1` (non-free files removed) or `+ds1` (just cruft)
 - [ ] builds in a clean 'sid' environment; example: `sbuild`
 - [ ] try build in a `stable` environment; if deps are available by the package FTBFS then amend the builddeps to require minimum working version.
-- [ ] Are both arch-independent and arch-dependent packages built? Then test with `dpkg-buildpackage -B` & `dpkg-buildpackage -A` or `gbp buildpackage --git-pbuilder -B` & `gbp buildpackage --git-pbuilder -A` or `cowbuilder-dist sid build ../package.dsc --binary-indep` & `cowbuilder-dist sid build ../package.dsc --binary-arch`
+- [ ] Are both arch-independent and arch-dependent packages built?
+     - Then test with `dpkg-buildpackage -B` & `dpkg-buildpackage -A`
+     - or `gbp buildpackage --arch-all --no-arch-any` & `gbp buildpackage --arch-any --no-arch-all`
 
 Tips
 ----
