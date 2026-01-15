@@ -164,3 +164,15 @@ RUN dpkg-buildpackage -uc -us -b
 ```
 2. Obtain source from salsa.debian.org or `dget ` a `dsc` file into a subdirectory, and change into that directory
 3. `docker build -f ../generic.Dockerfile .` (Optionally, use `podman build` instead)
+
+mmdebstrap for ubuntu on debian
+-------------------------------
+
+```
+mmdebstrap --include=ca-certificates --skip=output/dev --variant=buildd \
+  --keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg \
+  noble \
+  ~/.cache/sbuild/noble-amd64.tar.zst \
+  "deb https://debian.charite.de/ubuntu/ noble main multiverse universe" \
+  "deb http://security.ubuntu.com/ubuntu noble-security main multiverse universe" 
+```
