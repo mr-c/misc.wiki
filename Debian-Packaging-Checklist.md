@@ -171,6 +171,7 @@ mmdebstrap for ubuntu on debian
 ```
 mmdebstrap --include=ca-certificates --skip=output/dev --variant=buildd \
   --keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg \
+  --include=ccache --customize-hook='chroot "$1" update-ccache-symlinks' \
   noble \
   ~/.cache/sbuild/noble-amd64.tar.zst \
   "deb https://debian.charite.de/ubuntu/ noble main multiverse universe" \
