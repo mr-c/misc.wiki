@@ -46,6 +46,12 @@ Use local::lib. Debian/Ubuntu users can `sudo apt-get install liblocal-lib-perl`
 
 Adapted from: http://stackoverflow.com/a/6003937
 
+## Rust
+
+    cargo install $PKGNAME
+
+To install to `${HOME}/.cargo/bin`
+
 ## Last-ditch
 
 `udocker` or plain `docker`
