@@ -3,8 +3,7 @@ Install Development Packages
 
 1. https://wiki.debian.org/sbuild#Setup
 ```
-sudo apt-get install devscripts build-essential cdbs dh-r routine-update
-# cdbs is for licensecheck2dep5
+sudo apt-get install devscripts build-essential licensecheck dh-r routine-update
 wget https://salsa.debian.org/med-team/community/helper-scripts/raw/master/inject-into-salsa-git
 wget https://salsa.debian.org/r-pkg-team/dh-r/raw/master/scripts/itp_from_debian_dir
 mv inject-into-salsa-git itp_from_debian_dir ~/bin
@@ -58,7 +57,7 @@ mk-build-deps --install --root=sudo
 ```
 
 ```
-licensecheck --copyright -r `find -type f` | /usr/lib/cdbs/licensecheck2dep5 | /usr/bin/less
+licensecheck --copyright -c '.*' -r `--deb-machine --lines=0 . | /usr/bin/less
 ```
 Autopkgtest
 -----------
